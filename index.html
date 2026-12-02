@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f4ef" />
+  <meta name="description" content="Explore packet routing, the OSI model, and IPv4 subnetting in an interactive networking lab." />
+  <title>PacketPath — Interactive Network Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="PacketPath home"><span class="brand-icon"><i></i><i></i><i></i><i></i></span><span>packet<span class="brand-light">path</span></span></a>
+    <div class="topbar-right"><span class="online-dot"></span><span>INTERACTIVE NETWORK LAB</span><span class="version">V 1.0</span></div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="intro">
+      <p class="eyebrow"><span>FIELD NOTE 01</span><span class="eyebrow-rule"></span> HOW THE INTERNET MOVES</p>
+      <div class="intro-row"><div><h1>Every packet has<br />a <span>path.</span></h1><p class="lede">Follow a message from your device to a server, or map out an IPv4 subnet. A hands-on guide to the systems connecting us.</p></div><div class="stamp"><span>NETWORKS</span><b>101</b><span>EST. TODAY</span></div></div>
+    </section>
+
+    <nav class="tool-tabs" role="tablist" aria-label="Networking tools">
+      <button id="journey-tab" class="tool-tab active" role="tab" aria-selected="true" aria-controls="journey-panel"><span class="tab-num">01</span> Packet journey <span class="tab-arrow">↗</span></button>
+      <button id="subnet-tab" class="tool-tab" role="tab" aria-selected="false" aria-controls="subnet-panel"><span class="tab-num">02</span> Subnet calculator <span class="tab-arrow">↗</span></button>
+    </nav>
+
+    <section id="journey-panel" class="tool-panel" role="tabpanel" aria-labelledby="journey-tab">
+      <div class="panel-heading"><div><span class="section-index">01 / ROUTE SIMULATOR</span><h2>Where does the packet go?</h2></div><span class="model-label"><i></i> SIMULATED · NO TRAFFIC SENT</span></div>
+      <div class="journey-grid">
+        <form class="route-form" id="route-form">
+          <label for="source-ip">SOURCE DEVICE <span>YOUR SIDE</span></label>
+          <div class="input-frame"><span class="input-glyph">◉</span><input id="source-ip" name="source" value="192.168.1.42" autocomplete="off" spellcheck="false" aria-label="Source IPv4 address" /></div>
+          <label for="destination-ip">DESTINATION SERVER <span>THE INTERNET</span></label>
+          <div class="input-frame"><span class="input-glyph destination-glyph">◎</span><input id="destination-ip" name="destination" value="8.8.8.8" autocomplete="off" spellcheck="false" aria-label="Destination IPv4 address" /></div>
+          <div class="route-form-bottom"><label for="protocol">PROTOCOL</label><select id="protocol" name="protocol"><option value="TCP">TCP</option><option value="UDP">UDP</option><option value="ICMP">ICMP</option></select><button class="trace-button" type="submit"><span>Trace the route</span><b>→</b></button></div>
+          <p class="form-hint" id="route-error" role="alert"></p>
+          <div class="route-facts"><div><span>YOUR NETWORK</span><strong id="source-network">192.168.1.0/24</strong></div><span class="fact-separator"></span><div><span>NEXT HOP</span><strong>Default gateway</strong></div></div>
+        </form>
+
+        <div class="route-view">
+          <div class="route-topline"><span>THE JOURNEY</span><span id="route-counter">STEP 01 <span>/ 05</span></span></div>
+          <div class="route-track" id="route-track" aria-label="Packet route">
+            <div class="track-line"><div class="track-fill" id="track-fill"></div></div>
+            <button class="route-node current" data-step="0" aria-label="Step 1: Your device"><span class="node-icon device-icon">▣</span><span class="node-title">Your device</span><span class="node-sub">192.168.1.42</span></button>
+            <button class="route-node" data-step="1" aria-label="Step 2: Home router"><span class="node-icon router-icon">⌁</span><span class="node-title">Home router</span><span class="node-sub">Default gateway</span></button>
+            <button class="route-node" data-step="2" aria-label="Step 3: ISP edge"><span class="node-icon isp-icon">⌘</span><span class="node-title">ISP edge</span><span class="node-sub">First internet hop</span></button>
+            <button class="route-node" data-step="3" aria-label="Step 4: Internet transit"><span class="node-icon transit-icon">✳</span><span class="node-title">Internet transit</span><span class="node-sub">Many possible routes</span></button>
+            <button class="route-node" data-step="4" aria-label="Step 5: Destination server"><span class="node-icon server-icon">▤</span><span class="node-title">Destination</span><span class="node-sub">8.8.8.8</span></button>
+          </div>
+          <article class="step-card" aria-live="polite"><div class="step-icon" id="step-icon">▣</div><div class="step-copy"><div class="step-kicker" id="step-kicker">HOP 01 · YOUR DEVICE</div><h3 id="step-title">The message becomes a packet.</h3><p id="step-description">Your app creates data. TCP (or UDP) organizes it, then IP labels it with a source and destination so routers know where it belongs.</p><div class="address-pills"><span class="address-pill"><i class="pill-source"></i><span id="source-pill">SRC 192.168.1.42</span></span><span class="address-pill"><i class="pill-dest"></i><span id="dest-pill">DST 8.8.8.8</span></span></div></div></article>
+          <div class="route-controls"><span class="route-note"><span>↗</span> Real routes can take different paths.</span><div><button id="prev-step" class="step-button secondary" aria-label="Previous step" disabled>←</button><button id="play-route" class="step-button play-button"><span>Play journey</span><b>▶</b></button><button id="next-step" class="step-button secondary" aria-label="Next step">→</button></div></div>
+        </div>
+      </div>
+      <div class="panel-footnote"><span class="footnote-symbol">i</span> This is an educational simulation. It does not send traffic over your network. Example private and public addresses are used to explain a typical route.</div>
+    </section>
+
+    <section id="subnet-panel" class="tool-panel hidden" role="tabpanel" aria-labelledby="subnet-tab" hidden>
+      <div class="panel-heading"><div><span class="section-index">02 / IPv4 WORKBENCH</span><h2>Get to know your subnet.</h2></div><span class="model-label"><i></i> CALCULATED IN YOUR BROWSER</span></div>
+      <form class="subnet-form" id="subnet-form">
+        <label for="subnet-ip">IP ADDRESS</label><div class="input-frame subnet-ip-frame"><span class="input-glyph">◎</span><input id="subnet-ip" value="192.168.1.42" autocomplete="off" spellcheck="false" aria-label="IPv4 address" /></div>
+        <label for="prefix-range">PREFIX LENGTH <strong id="prefix-number">/24</strong></label>
+        <div class="prefix-control"><input type="range" id="prefix-range" min="0" max="32" value="24" aria-label="Subnet prefix length"/><div class="range-labels"><span>/0</span><span>/8</span><span>/16</span><span>/24</span><span>/32</span></div></div>
+        <button type="submit" class="trace-button subnet-calculate"><span>Calculate subnet</span><b>→</b></button>
+        <p class="form-hint" id="subnet-error" role="alert"></p>
+      </form>
+      <div class="subnet-results" aria-live="polite">
+        <div class="result-card result-network"><span class="result-label">NETWORK ADDRESS</span><strong id="network-address">192.168.1.0</strong><small>All addresses in this subnet share this prefix.</small></div>
+        <div class="result-card"><span class="result-label">SUBNET MASK</span><strong id="subnet-mask">255.255.255.0</strong><small id="mask-binary">/24 · 24 network bits</small></div>
+        <div class="result-card"><span class="result-label">BROADCAST ADDRESS</span><strong id="broadcast-address">192.168.1.255</strong><small>Used to reach every host in the subnet.</small></div>
+        <div class="result-card"><span class="result-label">USABLE HOSTS</span><strong id="usable-hosts">254</strong><small id="host-range">192.168.1.1 — 192.168.1.254</small></div>
+      </div>
+      <div class="subnet-bottom"><p><span class="footnote-symbol">i</span> /31 is treated as a two-address point-to-point subnet. /32 represents one host address.</p><button id="copy-results" class="copy-button">Copy results <span>↗</span></button></div>
+    </section>
+
+    <section class="concept-strip"><div><span class="strip-index">QUICK REFERENCE</span><h2>Layers of the conversation.</h2><p>Networking works in layers. Each one handles a different part of getting information where it needs to go.</p></div><div class="osi-list" aria-label="OSI model layers"><div><span>07</span><strong>Application</strong><small>HTTP · DNS</small></div><div><span>04</span><strong>Transport</strong><small>TCP · UDP</small></div><div><span>03</span><strong>Network</strong><small>IP · Routers</small></div><div><span>02</span><strong>Data link</strong><small>Ethernet · Wi-Fi</small></div><div><span>01</span><strong>Physical</strong><small>Radio · Cable</small></div></div></section>
+    <footer class="footer"><a class="brand small-brand" href="#top"><span class="brand-icon"><i></i><i></i><i></i><i></i></span><span>packet<span class="brand-light">path</span></span></a><span>BUILT FOR THE CURIOUS · NO NETWORK TRAFFIC SENT</span><a href="https://github.com/almaz7869/packetpath-network-lab" target="_blank" rel="noreferrer">VIEW SOURCE ↗</a></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
